@@ -1,0 +1,411 @@
+{
+  "variables": [
+    "ambient_temp",
+    "humidity",
+    "material_batch_quality",
+    "coolant_flow",
+    "motor_speed",
+    "feed_rate",
+    "valve_pressure",
+    "lubrication_pressure",
+    "bearing_temp",
+    "motor_load_stress",
+    "vibration_sensor",
+    "power_draw_sensor",
+    "acoustic_emission_sensor",
+    "failure"
+  ],
+  "actionable_variables": [
+    "coolant_flow",
+    "motor_speed",
+    "feed_rate",
+    "valve_pressure"
+  ],
+  "exogenous_variables": [
+    "ambient_temp",
+    "humidity",
+    "material_batch_quality"
+  ],
+  "state_variables": [
+    "lubrication_pressure",
+    "bearing_temp",
+    "motor_load_stress"
+  ],
+  "sensor_variables": [
+    "vibration_sensor",
+    "power_draw_sensor",
+    "acoustic_emission_sensor"
+  ],
+  "event_variables": [
+    "maintenance_event",
+    "alarm_event",
+    "batch_change"
+  ],
+  "target": "failure",
+  "max_lag": 4,
+  "drift_enabled": true,
+  "drift_index": 13200,
+  "drift_timestamp": "2026-01-10 04:00:00",
+  "edges_lagged": [
+    {
+      "source": "ambient_temp",
+      "target": "vibration_sensor",
+      "lag": 1,
+      "weight": 0.92,
+      "regime": "all",
+      "role": "confounder_spurious"
+    },
+    {
+      "source": "ambient_temp",
+      "target": "bearing_temp",
+      "lag": 2,
+      "weight": 0.68,
+      "regime": "all",
+      "role": "confounder_true"
+    },
+    {
+      "source": "ambient_temp",
+      "target": "power_draw_sensor",
+      "lag": 1,
+      "weight": 0.45,
+      "regime": "all",
+      "role": "collider_input"
+    },
+    {
+      "source": "humidity",
+      "target": "vibration_sensor",
+      "lag": 2,
+      "weight": 0.35,
+      "regime": "all",
+      "role": "spurious_sensor"
+    },
+    {
+      "source": "coolant_flow",
+      "target": "bearing_temp",
+      "lag": 2,
+      "weight": -0.85,
+      "regime": "all",
+      "role": "mediator_chain"
+    },
+    {
+      "source": "valve_pressure",
+      "target": "lubrication_pressure",
+      "lag": 1,
+      "weight": 0.72,
+      "regime": "all",
+      "role": "mediator_chain"
+    },
+    {
+      "source": "lubrication_pressure",
+      "target": "bearing_temp",
+      "lag": 2,
+      "weight": -0.42,
+      "regime": "all",
+      "role": "mediator_chain"
+    },
+    {
+      "source": "motor_speed",
+      "target": "bearing_temp",
+      "lag": 1,
+      "weight": 0.32,
+      "regime": "all",
+      "role": "causal"
+    },
+    {
+      "source": "bearing_temp",
+      "target": "motor_load_stress",
+      "lag": 1,
+      "weight": 0.68,
+      "regime": "all",
+      "role": "mediator_chain"
+    },
+    {
+      "source": "motor_speed",
+      "target": "motor_load_stress",
+      "lag": 1,
+      "weight": 0.38,
+      "regime": "all",
+      "role": "causal"
+    },
+    {
+      "source": "feed_rate",
+      "target": "motor_load_stress",
+      "lag": 3,
+      "weight": 0.45,
+      "regime": "all",
+      "role": "causal"
+    },
+    {
+      "source": "material_batch_quality",
+      "target": "motor_load_stress",
+      "lag": 4,
+      "weight": -0.38,
+      "regime": "all",
+      "role": "causal"
+    },
+    {
+      "source": "motor_load_stress",
+      "target": "power_draw_sensor",
+      "lag": 1,
+      "weight": 0.78,
+      "regime": "all",
+      "role": "collider_input"
+    },
+    {
+      "source": "bearing_temp",
+      "target": "acoustic_emission_sensor",
+      "lag": 1,
+      "weight": 0.62,
+      "regime": "all",
+      "role": "collider_input"
+    },
+    {
+      "source": "material_batch_quality",
+      "target": "acoustic_emission_sensor",
+      "lag": 2,
+      "weight": -0.35,
+      "regime": "all",
+      "role": "collider_input"
+    },
+    {
+      "source": "lubrication_pressure",
+      "target": "acoustic_emission_sensor",
+      "lag": 1,
+      "weight": -0.32,
+      "regime": "all",
+      "role": "collider_input"
+    },
+    {
+      "source": "motor_load_stress",
+      "target": "failure",
+      "lag": 1,
+      "weight": 1.45,
+      "regime": "all",
+      "role": "direct_failure_cause"
+    },
+    {
+      "source": "bearing_temp",
+      "target": "failure",
+      "lag": 1,
+      "weight": 1.05,
+      "regime": "all",
+      "role": "direct_failure_cause"
+    },
+    {
+      "source": "humidity",
+      "target": "motor_load_stress",
+      "lag": 2,
+      "weight": 0.58,
+      "regime": "post_drift",
+      "role": "drift_emergent_edge"
+    }
+  ],
+  "edges_summary": [
+    {
+      "source": "ambient_temp",
+      "target": "vibration_sensor",
+      "lags": [
+        1
+      ],
+      "weight": 0.92,
+      "regime": "all",
+      "role": "confounder_spurious"
+    },
+    {
+      "source": "ambient_temp",
+      "target": "bearing_temp",
+      "lags": [
+        2
+      ],
+      "weight": 0.68,
+      "regime": "all",
+      "role": "confounder_true"
+    },
+    {
+      "source": "ambient_temp",
+      "target": "power_draw_sensor",
+      "lags": [
+        1
+      ],
+      "weight": 0.45,
+      "regime": "all",
+      "role": "collider_input"
+    },
+    {
+      "source": "humidity",
+      "target": "vibration_sensor",
+      "lags": [
+        2
+      ],
+      "weight": 0.35,
+      "regime": "all",
+      "role": "spurious_sensor"
+    },
+    {
+      "source": "coolant_flow",
+      "target": "bearing_temp",
+      "lags": [
+        2
+      ],
+      "weight": -0.85,
+      "regime": "all",
+      "role": "mediator_chain"
+    },
+    {
+      "source": "valve_pressure",
+      "target": "lubrication_pressure",
+      "lags": [
+        1
+      ],
+      "weight": 0.72,
+      "regime": "all",
+      "role": "mediator_chain"
+    },
+    {
+      "source": "lubrication_pressure",
+      "target": "bearing_temp",
+      "lags": [
+        2
+      ],
+      "weight": -0.42,
+      "regime": "all",
+      "role": "mediator_chain"
+    },
+    {
+      "source": "motor_speed",
+      "target": "bearing_temp",
+      "lags": [
+        1
+      ],
+      "weight": 0.32,
+      "regime": "all",
+      "role": "causal"
+    },
+    {
+      "source": "bearing_temp",
+      "target": "motor_load_stress",
+      "lags": [
+        1
+      ],
+      "weight": 0.68,
+      "regime": "all",
+      "role": "mediator_chain"
+    },
+    {
+      "source": "motor_speed",
+      "target": "motor_load_stress",
+      "lags": [
+        1
+      ],
+      "weight": 0.38,
+      "regime": "all",
+      "role": "causal"
+    },
+    {
+      "source": "feed_rate",
+      "target": "motor_load_stress",
+      "lags": [
+        3
+      ],
+      "weight": 0.45,
+      "regime": "all",
+      "role": "causal"
+    },
+    {
+      "source": "material_batch_quality",
+      "target": "motor_load_stress",
+      "lags": [
+        4
+      ],
+      "weight": -0.38,
+      "regime": "all",
+      "role": "causal"
+    },
+    {
+      "source": "motor_load_stress",
+      "target": "power_draw_sensor",
+      "lags": [
+        1
+      ],
+      "weight": 0.78,
+      "regime": "all",
+      "role": "collider_input"
+    },
+    {
+      "source": "bearing_temp",
+      "target": "acoustic_emission_sensor",
+      "lags": [
+        1
+      ],
+      "weight": 0.62,
+      "regime": "all",
+      "role": "collider_input"
+    },
+    {
+      "source": "material_batch_quality",
+      "target": "acoustic_emission_sensor",
+      "lags": [
+        2
+      ],
+      "weight": -0.35,
+      "regime": "all",
+      "role": "collider_input"
+    },
+    {
+      "source": "lubrication_pressure",
+      "target": "acoustic_emission_sensor",
+      "lags": [
+        1
+      ],
+      "weight": -0.32,
+      "regime": "all",
+      "role": "collider_input"
+    },
+    {
+      "source": "motor_load_stress",
+      "target": "failure",
+      "lags": [
+        1
+      ],
+      "weight": 1.45,
+      "regime": "all",
+      "role": "direct_failure_cause"
+    },
+    {
+      "source": "bearing_temp",
+      "target": "failure",
+      "lags": [
+        1
+      ],
+      "weight": 1.05,
+      "regime": "all",
+      "role": "direct_failure_cause"
+    },
+    {
+      "source": "humidity",
+      "target": "motor_load_stress",
+      "lags": [
+        2
+      ],
+      "weight": 0.58,
+      "regime": "post_drift",
+      "role": "drift_emergent_edge"
+    }
+  ],
+  "spurious_variables": [
+    "vibration_sensor",
+    "power_draw_sensor",
+    "acoustic_emission_sensor"
+  ],
+  "confounders": [
+    "ambient_temp",
+    "humidity"
+  ],
+  "mediator_chain": [
+    "coolant_flow",
+    "bearing_temp",
+    "motor_load_stress",
+    "failure"
+  ],
+  "true_failure_rate": 0.26586363636363636
+}
